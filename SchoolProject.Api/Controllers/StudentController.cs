@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using SchoolProject.Core.Features.Students.Commands.Models;
 using SchoolProject.Core.Features.Students.Queries.Models;
 using SchoolProject.Domain.AppMetaData;
 
@@ -30,5 +31,11 @@ namespace SchoolProject.Api.Controllers
             return Ok(response);
         }
 
+        [HttpPost(Router.StudentRouting.Create)]
+        public async Task<IActionResult> Create([FromBody] AddStudentCommand command )
+        {
+            var response = await _mediator.Send( command);
+            return Ok(response);
+        }
     }
 }

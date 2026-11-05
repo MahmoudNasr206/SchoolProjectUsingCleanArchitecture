@@ -1,0 +1,47 @@
+﻿using AutoMapper;
+using MediatR;
+using SchoolProject.Core.Bases;
+using SchoolProject.Core.Features.Students.Commands.Models;
+using SchoolProject.Domain.Entities;
+using SchoolProject.Service.Abstracts;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+
+namespace SchoolProject.Core.Features.Students.Commands.Handlers
+{
+    public class StudentCommandHandler : ResponseHandler,
+                                         IRequestHandler<AddStudentCommand, Response<string>>
+    {
+        #region Fields
+        private readonly IStudentService _studentService;
+        private readonly IMapper _mapper;
+        #endregion
+
+        #region Constructors
+        public StudentCommandHandler(IStudentService studentService, IMapper mapper)
+        {
+            _studentService = studentService;
+            _mapper = mapper;
+            
+        }
+        #endregion
+
+        #region Handle Functions
+        public async Task<Response<string>> Handle(AddStudentCommand request, CancellationToken cancellationToken)
+        {
+            var studentmapper = _mapper.Map<Student>(request);
+
+            var result = await _studentService.AddAsync(studentmapper);
+
+            if(result == "Exist") return UnprocessableEntity<string>("Name is Exist");
+            else if(result == "Success") return Created("Added Successfully");
+            else return BadRequest<string>();
+        }
+        #endregion
+
+    }
+}

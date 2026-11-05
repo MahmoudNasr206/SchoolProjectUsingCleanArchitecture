@@ -39,6 +39,20 @@ namespace SchoolProject.Service.Implementations
             return student;
                                                 
         }
+
+        public async Task<string> AddAsync(Student student)
+        {
+            var studentResult = await _studentRepository
+                .GetTableNoTracking()
+                .AnyAsync(x => x.Name == student.Name);
+
+            if (studentResult)
+                return "Exist";
+
+            await _studentRepository.AddAsync(student);
+
+            return "Success";
+        }
         #endregion
 
 
