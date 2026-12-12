@@ -1,9 +1,4 @@
 ﻿using SchoolProject.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SchoolProject.Service.Abstracts
 {
@@ -12,6 +7,7 @@ namespace SchoolProject.Service.Abstracts
         public Task<List<Student>> GetStudentsListAsync();
         public Task<Student> GetStudentByIDAsync(int id);
         public Task<string> AddAsync(Student student);
+        public Task<bool> IsNameExist(string name);
 
     }
 }

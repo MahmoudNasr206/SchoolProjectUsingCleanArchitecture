@@ -1,10 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using SchoolProject.Infrastructure;
-using SchoolProject.Service;
-using SchoolProject.Infrastructure.Abstracts;
-using SchoolProject.Infrastructure.Domain;
-using SchoolProject.Infrastructure.Repositories;
 using SchoolProject.Core;
+using SchoolProject.Core.Middleware;
+using SchoolProject.Infrastructure;
+using SchoolProject.Infrastructure.Domain;
+using SchoolProject.Service;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -41,6 +40,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseMiddleware<ErrorHandlerMiddleware>();
 
 app.UseHttpsRedirection();
 
