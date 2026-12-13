@@ -25,7 +25,7 @@ namespace SchoolProject.Service.Implementations
             return await _studentRepository.GetStudentListAsync();
         }
 
-        public async Task<Student> GetStudentByIDAsync(int id)
+        public async Task<Student> GetStudentByIDWithIncludeAsync(int id)
         {
             var student = _studentRepository.GetTableNoTracking()
                                             .Include(x => x.Department)
@@ -67,6 +67,29 @@ namespace SchoolProject.Service.Implementations
         {
             await _studentRepository.UpdateAsync(student);
             return "Success";
+        }
+
+        public async Task<string> DeleteAsync(Student student)
+        {
+            var trans = _studentRepository.BeginTransaction();
+            try
+            {
+                await _studentRepository.DeleteAsync(student);
+                await trans.CommitAsync();
+                return "Success";
+            }
+            catch
+            {
+                await trans.RollbackAsync();
+                return "Failed";
+            }
+
+        }
+
+        public async Task<Student> GetByIDAsync(int id)
+        {
+            var student = await _studentRepository.GetByIdAsync(id);
+            return student;
         }
         #endregion
 

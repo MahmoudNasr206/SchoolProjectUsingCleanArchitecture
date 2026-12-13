@@ -10,7 +10,8 @@ namespace SchoolProject.Core.Features.Students.Commands.Handlers
 {
     public class StudentCommandHandler : ResponseHandler,
                                          IRequestHandler<AddStudentCommand, Response<string>>,
-                                         IRequestHandler<EditStudentCommand, Response<string>>
+                                         IRequestHandler<EditStudentCommand, Response<string>>,
+                                         IRequestHandler<DeleteStudentCommand, Response<string>>
     {
         #region Fields
         private readonly IStudentService _studentService;
@@ -39,12 +40,23 @@ namespace SchoolProject.Core.Features.Students.Commands.Handlers
 
         public async Task<Response<string>> Handle(EditStudentCommand request, CancellationToken cancellationToken)
         {
-            var student = await _studentService.GetStudentByIDAsync(request.Id);
+            var student = await _studentService.GetByIDAsync(request.Id);
             if (student == null) return NotFound<string>("Student Not Found");
             var studentmapper = _mapper.Map<Student>(request);
             var result = await _studentService.EditAsync(studentmapper);
             if (result == "Success") return Success($"Edit Successfully: {studentmapper.StudID}");
             else return BadRequest<string>();
+        }
+
+        public async Task<Response<string>> Handle(DeleteStudentCommand request, CancellationToken cancellationToken)
+        {
+            var student = await _studentService.GetByIDAsync(request.Id);
+            if (student == null) return NotFound<string>("Student Not Found");
+            var result = await _studentService.DeleteAsync(student);
+            if (result == "Success") return Deleted<string>($"Deleted Successfully: {request.Id}");
+            else return BadRequest<string>();
+
+
         }
         #endregion
 
