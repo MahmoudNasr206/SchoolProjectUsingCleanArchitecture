@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace SchoolProject.Domain.AppMetaData
+﻿namespace SchoolProject.Domain.AppMetaData
 {
     public static class Router
     {
@@ -17,7 +11,8 @@ namespace SchoolProject.Domain.AppMetaData
             public const string Prefix = Rule + "Student" + "/";
             public const string List = Prefix + "List";
             public const string GetByID = Prefix + "{id}";
-            public const string Create = Prefix +"Create";
+            public const string Create = Prefix + "Create";
+            public const string Edit = Prefix + "Edit";
 
 
         }

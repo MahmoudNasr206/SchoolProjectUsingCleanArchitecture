@@ -52,6 +52,22 @@ namespace SchoolProject.Service.Implementations
             if (!student) return false;
             return true;
         }
+
+        public async Task<bool> IsNameExistExcludeSelf(string name, int id)
+        {
+            var student = await _studentRepository
+                .GetTableNoTracking()
+                .AnyAsync(x => x.Name == name & !x.StudID.Equals(id));
+
+            if (!student) return false;
+            return true;
+        }
+
+        public async Task<string> EditAsync(Student student)
+        {
+            await _studentRepository.UpdateAsync(student);
+            return "Success";
+        }
         #endregion
 
 

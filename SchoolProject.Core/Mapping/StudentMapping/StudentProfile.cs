@@ -1,11 +1,4 @@
 ﻿using AutoMapper;
-using SchoolProject.Core.Features.Students.Queries.Results;
-using SchoolProject.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SchoolProject.Core.Mapping.StudentMapping
 {
@@ -16,6 +9,7 @@ namespace SchoolProject.Core.Mapping.StudentMapping
             GetStudentListMapping();
             GetStudentByIDMapping();
             AddStudentCommandMapping();
+            EditStudentCommandMapping();
         }
     }
 }

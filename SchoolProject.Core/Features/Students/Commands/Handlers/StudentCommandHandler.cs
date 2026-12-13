@@ -4,17 +4,13 @@ using SchoolProject.Core.Bases;
 using SchoolProject.Core.Features.Students.Commands.Models;
 using SchoolProject.Domain.Entities;
 using SchoolProject.Service.Abstracts;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 
 namespace SchoolProject.Core.Features.Students.Commands.Handlers
 {
     public class StudentCommandHandler : ResponseHandler,
-                                         IRequestHandler<AddStudentCommand, Response<string>>
+                                         IRequestHandler<AddStudentCommand, Response<string>>,
+                                         IRequestHandler<EditStudentCommand, Response<string>>
     {
         #region Fields
         private readonly IStudentService _studentService;
@@ -26,7 +22,7 @@ namespace SchoolProject.Core.Features.Students.Commands.Handlers
         {
             _studentService = studentService;
             _mapper = mapper;
-            
+
         }
         #endregion
 
@@ -37,8 +33,17 @@ namespace SchoolProject.Core.Features.Students.Commands.Handlers
 
             var result = await _studentService.AddAsync(studentmapper);
 
-            if(result == "Exist") return UnprocessableEntity<string>("Name is Exist");
-            else if(result == "Success") return Created("Added Successfully");
+            if (result == "Success") return Created("Added Successfully");
+            else return BadRequest<string>();
+        }
+
+        public async Task<Response<string>> Handle(EditStudentCommand request, CancellationToken cancellationToken)
+        {
+            var student = await _studentService.GetStudentByIDAsync(request.Id);
+            if (student == null) return NotFound<string>("Student Not Found");
+            var studentmapper = _mapper.Map<Student>(request);
+            var result = await _studentService.EditAsync(studentmapper);
+            if (result == "Success") return Success($"Edit Successfully: {studentmapper.StudID}");
             else return BadRequest<string>();
         }
         #endregion

@@ -1,10 +1,5 @@
 ﻿using SchoolProject.Core.Features.Students.Commands.Models;
 using SchoolProject.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SchoolProject.Core.Mapping.StudentMapping
 {
@@ -12,7 +7,7 @@ namespace SchoolProject.Core.Mapping.StudentMapping
     {
         public void AddStudentCommandMapping()
         {
-            CreateMap<AddStudentCommand,Student>()
+            CreateMap<AddStudentCommand, Student>()
                     .ForMember(dest => dest.DID, opt => opt.MapFrom(src => src.DepartmentId));
         }
     }

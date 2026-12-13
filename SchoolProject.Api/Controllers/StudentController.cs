@@ -1,6 +1,4 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using SchoolProject.Api.Bases;
 using SchoolProject.Core.Features.Students.Commands.Models;
 using SchoolProject.Core.Features.Students.Queries.Models;
@@ -8,11 +6,11 @@ using SchoolProject.Domain.AppMetaData;
 
 namespace SchoolProject.Api.Controllers
 {
-    
+
     [ApiController]
     public class StudentController : AppControllerBase
     {
-        
+
         [HttpGet(Router.StudentRouting.List)]
         public async Task<IActionResult> GetStudentList()
         {
@@ -28,9 +26,16 @@ namespace SchoolProject.Api.Controllers
         }
 
         [HttpPost(Router.StudentRouting.Create)]
-        public async Task<IActionResult> Create([FromBody] AddStudentCommand command )
+        public async Task<IActionResult> Create([FromBody] AddStudentCommand command)
         {
-            var response = await Mediator.Send( command);
+            var response = await Mediator.Send(command);
+            return NewResult(response);
+        }
+
+        [HttpPut(Router.StudentRouting.Edit)]
+        public async Task<IActionResult> Edit([FromBody] EditStudentCommand command)
+        {
+            var response = await Mediator.Send(command);
             return NewResult(response);
         }
     }
