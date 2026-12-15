@@ -10,6 +10,7 @@
         {
             public const string Prefix = Rule + "Student" + "/";
             public const string List = Prefix + "List";
+            public const string Paginated = Prefix + "Paginated";
             public const string GetByID = Prefix + "{id}";
             public const string Create = Prefix + "Create";
             public const string Edit = Prefix + "Edit";

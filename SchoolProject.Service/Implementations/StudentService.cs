@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SchoolProject.Domain.Entities;
+using SchoolProject.Domain.Helpers;
 using SchoolProject.Infrastructure.Abstracts;
 using SchoolProject.Service.Abstracts;
 
@@ -90,6 +91,39 @@ namespace SchoolProject.Service.Implementations
         {
             var student = await _studentRepository.GetByIdAsync(id);
             return student;
+        }
+
+        public IQueryable<Student> GetStudentsQuerable()
+        {
+            return _studentRepository.GetTableNoTracking().Include(x => x.Department).AsQueryable();
+        }
+
+        public IQueryable<Student> FilterStudentPaginatedQuerable(StudentOrderingEnum orderingEnum, string search)
+        {
+            var querable = _studentRepository.GetTableNoTracking().Include(x => x.Department).AsQueryable();
+            if (search != null)
+            {
+                querable = querable.Where(x => x.Name.Contains(search) || x.Address.Contains(search));
+            }
+            switch (orderingEnum)
+            {
+                case StudentOrderingEnum.StudID:
+                    querable = querable.OrderBy(x => x.StudID);
+                    break;
+                case StudentOrderingEnum.Name:
+                    querable = querable.OrderBy(x => x.Name);
+                    break;
+                case StudentOrderingEnum.Address:
+                    querable = querable.OrderBy(x => x.Address);
+                    break;
+                case StudentOrderingEnum.DepartmentName:
+                    querable = querable.OrderBy(x => x.Department.DName);
+                    break;
+                default:
+                    querable = querable.OrderBy(x => x.StudID);
+                    break;
+            }
+            return querable;
         }
         #endregion
 

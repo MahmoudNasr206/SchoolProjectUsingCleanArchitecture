@@ -1,4 +1,5 @@
 ﻿using SchoolProject.Domain.Entities;
+using SchoolProject.Domain.Helpers;
 
 namespace SchoolProject.Service.Abstracts
 {
@@ -12,6 +13,8 @@ namespace SchoolProject.Service.Abstracts
         public Task<string> DeleteAsync(Student student);
         public Task<bool> IsNameExist(string name);
         public Task<bool> IsNameExistExcludeSelf(string name, int id);
+        public IQueryable<Student> GetStudentsQuerable();
+        public IQueryable<Student> FilterStudentPaginatedQuerable(StudentOrderingEnum orderingEnum, string search);
 
     }
 }
