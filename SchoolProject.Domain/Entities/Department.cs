@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace SchoolProject.Domain.Entities
 {
@@ -16,8 +11,10 @@ namespace SchoolProject.Domain.Entities
         }
         [Key]
         public int DID { get; set; }
-        [StringLength(500)]
-        public string DName { get; set; }
+        [StringLength(100)]
+        public string DNameAr { get; set; }
+        [StringLength(100)]
+        public string DNameEn { get; set; }
         public virtual ICollection<Student> Students { get; set; }
         public virtual ICollection<DepartmentSubject> DepartmentSubjects { get; set; }
     }

@@ -1,5 +1,7 @@
 ﻿using FluentValidation;
+using Microsoft.Extensions.Localization;
 using SchoolProject.Core.Features.Students.Commands.Models;
+using SchoolProject.Core.Resources;
 using SchoolProject.Service.Abstracts;
 
 namespace SchoolProject.Core.Features.Students.Commands.Validations
@@ -8,12 +10,16 @@ namespace SchoolProject.Core.Features.Students.Commands.Validations
     {
         #region Fields
         private readonly IStudentService _studentService;
+        private readonly IStringLocalizer<SharedResources> _Localizer;
+
         #endregion
 
         #region Constructors
-        public AddStudentValidator(IStudentService studentService)
+
+        public AddStudentValidator(IStudentService studentService, IStringLocalizer<SharedResources> Localizer)
         {
             _studentService = studentService;
+            _Localizer = Localizer;
             ApplyValidationsRules();
             ApplyCustomValidationsRules();
         }
@@ -23,18 +29,18 @@ namespace SchoolProject.Core.Features.Students.Commands.Validations
         public void ApplyValidationsRules()
         {
             RuleFor(x => x.Name)
-                .NotEmpty().WithMessage("Name Must not Be Empty")
-                .NotNull().WithMessage("Name Must not Be Null");
+                .NotEmpty().WithMessage(_Localizer[SharedResourcesKeys.NotEmpty])
+                .NotNull().WithMessage(_Localizer[SharedResourcesKeys.NotNull]);
 
             RuleFor(x => x.Address)
-                .NotEmpty().WithMessage("{PropertyName} Must not Be Empty")
-                .NotNull().WithMessage("{PropertyValue} Must not Be Null");
+                .NotEmpty().WithMessage(_Localizer[SharedResourcesKeys.NotEmpty])
+                .NotNull().WithMessage(_Localizer[SharedResourcesKeys.NotNull]);
         }
         public void ApplyCustomValidationsRules()
         {
             RuleFor(x => x.Name)
                 .MustAsync(async (key, CancellationToken) => !await _studentService.IsNameExist(key))
-                .WithMessage("Name Is Exist");
+                .WithMessage(_Localizer[SharedResourcesKeys.IsExist]);
 
         }
         #endregion

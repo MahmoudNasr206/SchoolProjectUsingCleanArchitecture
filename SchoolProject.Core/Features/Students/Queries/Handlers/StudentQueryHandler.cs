@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
 using MediatR;
+using Microsoft.Extensions.Localization;
 using SchoolProject.Core.Bases;
 using SchoolProject.Core.Features.Students.Queries.Models;
 using SchoolProject.Core.Features.Students.Queries.Results;
+using SchoolProject.Core.Resources;
 using SchoolProject.Core.Wrappers;
 using SchoolProject.Domain.Entities;
 using SchoolProject.Service.Abstracts;
@@ -20,14 +22,17 @@ namespace SchoolProject.Core.Features.Students.Queries.Handlers
         #region Fields
         private readonly IStudentService _studentService;
         private readonly IMapper _mapper;
-
+        private readonly IStringLocalizer<SharedResources> _Localizer;
         #endregion
 
         #region Constructors
-        public StudentQueryHandler(IStudentService studentService, IMapper mapper)
+        public StudentQueryHandler(IStudentService studentService,
+                                   IMapper mapper,
+                                   IStringLocalizer<SharedResources> Localizer) : base(Localizer)
         {
             _studentService = studentService;
             _mapper = mapper;
+            _Localizer = Localizer;
 
         }
         #endregion
@@ -43,7 +48,7 @@ namespace SchoolProject.Core.Features.Students.Queries.Handlers
         public async Task<Response<GetSingleStudentResponse>> Handle(GetStudentByIDQuery request, CancellationToken cancellationToken)
         {
             var student = await _studentService.GetStudentByIDWithIncludeAsync(request.Id);
-            if (student == null) return NotFound<GetSingleStudentResponse>("Object Not Found");
+            if (student == null) return NotFound<GetSingleStudentResponse>(_Localizer[SharedResourcesKeys.NotFound]);
             var result = _mapper.Map<GetSingleStudentResponse>(student);
             return Success(result);
         }
@@ -51,7 +56,7 @@ namespace SchoolProject.Core.Features.Students.Queries.Handlers
         public async Task<PaginatedResult<GetStudentPaginatedListResponse>> Handle(GetStudentPaginatedListQuery request, CancellationToken cancellationToken)
         {
             Expression<Func<Student, GetStudentPaginatedListResponse>> expression =
-                e => new GetStudentPaginatedListResponse(e.StudID, e.Name, e.Address, e.Department.DName);
+                e => new GetStudentPaginatedListResponse(e.StudID, e.Localize(e.NameAr, e.NameEn), e.Address, e.Localize(e.Department.DNameAr, e.Department.DNameEn));
             var FilterQuery = _studentService.FilterStudentPaginatedQuerable(request.OrderBy, request.Search);
             var PaginatedList = await FilterQuery.Select(expression).ToPaginatedListAsync(request.PageNumber, request.PageSize);
             return PaginatedList;

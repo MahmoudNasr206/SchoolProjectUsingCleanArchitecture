@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using MediatR;
+using Microsoft.Extensions.Localization;
 using SchoolProject.Core.Bases;
 using SchoolProject.Core.Features.Students.Commands.Models;
+using SchoolProject.Core.Resources;
 using SchoolProject.Domain.Entities;
 using SchoolProject.Service.Abstracts;
 
@@ -16,13 +18,18 @@ namespace SchoolProject.Core.Features.Students.Commands.Handlers
         #region Fields
         private readonly IStudentService _studentService;
         private readonly IMapper _mapper;
+        private readonly IStringLocalizer<SharedResources> _Localizer;
+
         #endregion
 
         #region Constructors
-        public StudentCommandHandler(IStudentService studentService, IMapper mapper)
+        public StudentCommandHandler(IStudentService studentService,
+                                     IMapper mapper,
+                                     IStringLocalizer<SharedResources> Localizer) : base(Localizer)
         {
             _studentService = studentService;
             _mapper = mapper;
+            _Localizer = Localizer;
 
         }
         #endregion
