@@ -44,25 +44,46 @@ namespace SchoolProject.Service.Implementations
             return "Success";
         }
 
-        public async Task<bool> IsNameExist(string name)
+        public async Task<bool> IsNameArExist(string nameAr)
         {
             var student = await _studentRepository
                 .GetTableNoTracking()
-                .AnyAsync(x => x.NameAr == name);
+                .AnyAsync(x => x.NameAr == nameAr);
 
             if (!student) return false;
             return true;
         }
 
-        public async Task<bool> IsNameExistExcludeSelf(string name, int id)
+        public async Task<bool> IsNameArExistExcludeSelf(string nameAr, int id)
         {
             var student = await _studentRepository
                 .GetTableNoTracking()
-                .AnyAsync(x => x.NameAr == name & !x.StudID.Equals(id));
+                .AnyAsync(x => x.NameAr == nameAr & !x.StudID.Equals(id));
 
             if (!student) return false;
             return true;
         }
+
+        public async Task<bool> IsNameEnExist(string nameEn)
+        {
+            var student = await _studentRepository
+                .GetTableNoTracking()
+                .AnyAsync(x => x.NameEn == nameEn);
+
+            if (!student) return false;
+            return true;
+        }
+
+        public async Task<bool> IsNameEnExistExcludeSelf(string nameEn, int id)
+        {
+            var student = await _studentRepository
+                .GetTableNoTracking()
+                .AnyAsync(x => x.NameEn == nameEn & !x.StudID.Equals(id));
+
+            if (!student) return false;
+            return true;
+        }
+
 
         public async Task<string> EditAsync(Student student)
         {
@@ -125,6 +146,7 @@ namespace SchoolProject.Service.Implementations
             }
             return querable;
         }
+
         #endregion
 
 

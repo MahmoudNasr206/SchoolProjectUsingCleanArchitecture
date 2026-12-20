@@ -31,6 +31,9 @@ namespace SchoolProject.Core.Features.Students.Commands.Validations
             RuleFor(x => x.NameAr)
                 .NotEmpty().WithMessage(_Localizer[SharedResourcesKeys.NotEmpty])
                 .NotNull().WithMessage(_Localizer[SharedResourcesKeys.NotNull]);
+            RuleFor(x => x.NameEn)
+                .NotEmpty().WithMessage(_Localizer[SharedResourcesKeys.NotEmpty])
+                .NotNull().WithMessage(_Localizer[SharedResourcesKeys.NotNull]);
 
             RuleFor(x => x.Address)
                 .NotEmpty().WithMessage(_Localizer[SharedResourcesKeys.NotEmpty])
@@ -39,7 +42,10 @@ namespace SchoolProject.Core.Features.Students.Commands.Validations
         public void ApplyCustomValidationsRules()
         {
             RuleFor(x => x.NameAr)
-                .MustAsync(async (key, CancellationToken) => !await _studentService.IsNameExist(key))
+                .MustAsync(async (key, CancellationToken) => !await _studentService.IsNameArExist(key))
+                .WithMessage(_Localizer[SharedResourcesKeys.IsExist]);
+            RuleFor(x => x.NameEn)
+                .MustAsync(async (key, CancellationToken) => !await _studentService.IsNameEnExist(key))
                 .WithMessage(_Localizer[SharedResourcesKeys.IsExist]);
 
         }
