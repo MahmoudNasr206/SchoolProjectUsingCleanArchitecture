@@ -49,7 +49,7 @@ namespace SchoolProject.Core.Features.Students.Commands.Handlers
         {
             var student = await _studentService.GetByIDAsync(request.Id);
             if (student == null) return NotFound<string>("Student Not Found");
-            var studentmapper = _mapper.Map<Student>(request);
+            var studentmapper = _mapper.Map(request, student);
             var result = await _studentService.EditAsync(studentmapper);
             if (result == "Success") return Success($"Edit Successfully: {studentmapper.StudID}");
             else return BadRequest<string>();

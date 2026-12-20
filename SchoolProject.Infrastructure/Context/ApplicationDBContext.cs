@@ -1,10 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SchoolProject.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SchoolProject.Infrastructure.Domain
 {
@@ -23,6 +18,32 @@ namespace SchoolProject.Infrastructure.Domain
         public DbSet<Subjects> subjects { get; set; }
         public DbSet<DepartmentSubject> departmentSubjects { get; set; }
         public DbSet<StudentSubject> studentSubjects { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<DepartmentSubject>()
+                .HasKey(x => new { x.SubID, x.DID });
+
+            modelBuilder.Entity<Ins_Subject>()
+                .HasKey(x => new { x.SubId, x.InsId });
+
+            modelBuilder.Entity<StudentSubject>()
+                .HasKey(x => new { x.SubID, x.StudID });
+
+            modelBuilder.Entity<Instructor>()
+                .HasOne(x => x.Supervisor)
+                .WithMany(x => x.Instructors)
+                .HasForeignKey(x => x.SupervisorId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Department>()
+                .HasOne(x => x.Instructor)
+                .WithOne(x => x.departmentManager)
+                .HasForeignKey<Department>(x => x.InsManager)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            base.OnModelCreating(modelBuilder);
+        }
 
 
     }
