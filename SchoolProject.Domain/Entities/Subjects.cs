@@ -18,7 +18,7 @@ namespace SchoolProject.Domain.Entities
         public string? SubjectNameAr { get; set; }
         [StringLength(100)]
         public string? SubjectNameEn { get; set; }
-        public DateTime? Period { get; set; }
+        public int? Period { get; set; }
 
         [InverseProperty("Subject")]
         public virtual ICollection<StudentSubject> StudentsSubjects { get; set; }

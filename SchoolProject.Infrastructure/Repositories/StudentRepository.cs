@@ -3,31 +3,26 @@ using SchoolProject.Domain.Entities;
 using SchoolProject.Infrastructure.Abstracts;
 using SchoolProject.Infrastructure.Domain;
 using SchoolProject.Infrastructure.InfrastructureBases;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SchoolProject.Infrastructure.Repositories
 {
     public class StudentRepository : GenericRepositoryAsync<Student>, IStudentRepository
     {
         #region Fields
-        private readonly DbSet<Student> _students ;
+        private readonly DbSet<Student> _students;
         #endregion
 
         #region Constructors
-        public StudentRepository(ApplicationDBContext dBContext):base(dBContext) 
+        public StudentRepository(ApplicationDBContext dBContext) : base(dBContext)
         {
             _students = dBContext.Set<Student>();
         }
         #endregion
 
-        #region Handles Functions
+        #region Handle Functions
         public async Task<List<Student>> GetStudentListAsync()
         {
-            return await _students.Include(x=>x.Department).ToListAsync();
+            return await _students.Include(x => x.Department).ToListAsync();
         }
         #endregion
     }
