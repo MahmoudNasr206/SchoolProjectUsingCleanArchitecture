@@ -119,6 +119,12 @@ namespace SchoolProject.Service.Implementations
             return _studentRepository.GetTableNoTracking().Include(x => x.Department).AsQueryable();
         }
 
+        public IQueryable<Student> GetStudentByDepartmentIDQuerable(int DID)
+        {
+            return _studentRepository.GetTableNoTracking().Where(x => x.DID.Equals(DID)).AsQueryable();
+
+        }
+
         public IQueryable<Student> FilterStudentPaginatedQuerable(StudentOrderingEnum orderingEnum, string search)
         {
             var querable = _studentRepository.GetTableNoTracking().Include(x => x.Department).AsQueryable();
@@ -146,6 +152,8 @@ namespace SchoolProject.Service.Implementations
             }
             return querable;
         }
+
+
 
         #endregion
 

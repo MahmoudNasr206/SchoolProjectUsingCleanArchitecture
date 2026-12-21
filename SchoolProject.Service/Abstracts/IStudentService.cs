@@ -16,6 +16,7 @@ namespace SchoolProject.Service.Abstracts
         public Task<bool> IsNameArExistExcludeSelf(string name, int id);
         public Task<bool> IsNameEnExistExcludeSelf(string name, int id);
         public IQueryable<Student> GetStudentsQuerable();
+        public IQueryable<Student> GetStudentByDepartmentIDQuerable(int DID);
         public IQueryable<Student> FilterStudentPaginatedQuerable(StudentOrderingEnum orderingEnum, string search);
 
     }

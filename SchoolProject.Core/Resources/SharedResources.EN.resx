@@ -133,7 +133,7 @@
     <value>Updated Successfully</value>
   </data>
   <data name="Success" xml:space="preserve">
-    <value>Aded Successfully</value>
+    <value>Operation is done Successfully</value>
   </data>
   <data name="NotEmpty" xml:space="preserve">
     <value>Name Must not Be Empty</value>

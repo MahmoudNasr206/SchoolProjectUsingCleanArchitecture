@@ -1,9 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using SchoolProject.Domain.Commons;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SchoolProject.Domain.Entities
 {
-    public partial class Department
+    public partial class Department : GeneralLocalizableEntity
     {
         public Department()
         {
