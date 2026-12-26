@@ -81,6 +81,17 @@ namespace SchoolProject.Core.Bases
                 Meta = Meta
             };
         }
+
+        public Response<T> Conflict<T>(string Message = null)
+        {
+            return new Response<T>()
+            {
+                StatusCode = System.Net.HttpStatusCode.Conflict,
+                Succeeded = false,
+                Message = Message == null ? "Conflict" : Message
+            };
+        }
+
     }
 
 }

@@ -12,11 +12,13 @@ namespace SchoolProject.Infrastructure.Configurations
 
             builder.HasOne(ds => ds.Department)
                  .WithMany(d => d.DepartmentSubjects)
-                 .HasForeignKey(ds => ds.DID);
+                 .HasForeignKey(ds => ds.DID)
+                 .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(ds => ds.Subject)
                  .WithMany(d => d.DepartmetsSubjects)
-                 .HasForeignKey(ds => ds.SubID);
+                 .HasForeignKey(ds => ds.SubID)
+                 .OnDelete(DeleteBehavior.Restrict);
 
 
         }

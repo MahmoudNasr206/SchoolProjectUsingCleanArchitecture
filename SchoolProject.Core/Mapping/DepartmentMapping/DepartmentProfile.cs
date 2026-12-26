@@ -7,6 +7,9 @@ namespace SchoolProject.Core.Mapping.DepartmentMapping
         public DepartmentProfile()
         {
             GetDepartmentByIDMapping();
+            GetDepartmentListMapping();
+            AddDepartmentCommandMapping();
+            EditDepartmentCommandMapping();
         }
     }
 }

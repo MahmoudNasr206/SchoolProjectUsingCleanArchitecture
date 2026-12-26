@@ -17,9 +17,32 @@ namespace SchoolProject.Infrastructure.Repositories
         {
             _department = dbContext.Set<Department>();
         }
+
         #endregion
 
         #region Handle Functions
+        public async Task<List<Department>> GetDepartmentListAsync()
+        {
+            return await _department.ToListAsync();
+        }
+
+        public async Task<bool> HasStudentsAsync(int departmentId)
+        {
+            return await _dbContext.students
+                .AnyAsync(x => x.DID == departmentId);
+        }
+
+        public async Task<bool> HasInstructorsAsync(int departmentId)
+        {
+            return await _dbContext.Set<Instructor>()
+                .AnyAsync(x => x.DID == departmentId);
+        }
+
+        public async Task<bool> HasDepartmentSubjectsAsync(int departmentId)
+        {
+            return await _dbContext.Set<DepartmentSubject>()
+                .AnyAsync(x => x.DID == departmentId);
+        }
         #endregion
     }
 }

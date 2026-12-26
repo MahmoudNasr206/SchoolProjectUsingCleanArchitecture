@@ -130,7 +130,7 @@ namespace SchoolProject.Service.Implementations
             var querable = _studentRepository.GetTableNoTracking().Include(x => x.Department).AsQueryable();
             if (search != null)
             {
-                querable = querable.Where(x => x.NameAr.Contains(search) || x.Address.Contains(search));
+                querable = querable.Where(x => x.NameEn.Contains(search) || x.Address.Contains(search));
             }
             switch (orderingEnum)
             {
@@ -138,13 +138,13 @@ namespace SchoolProject.Service.Implementations
                     querable = querable.OrderBy(x => x.StudID);
                     break;
                 case StudentOrderingEnum.Name:
-                    querable = querable.OrderBy(x => x.NameAr);
+                    querable = querable.OrderBy(x => x.NameEn);
                     break;
                 case StudentOrderingEnum.Address:
                     querable = querable.OrderBy(x => x.Address);
                     break;
                 case StudentOrderingEnum.DepartmentName:
-                    querable = querable.OrderBy(x => x.Department.DNameAr);
+                    querable = querable.OrderBy(x => x.Department.DNameEn);
                     break;
                 default:
                     querable = querable.OrderBy(x => x.StudID);

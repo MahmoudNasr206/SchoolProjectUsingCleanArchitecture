@@ -207,13 +207,13 @@ namespace SchoolProject.Infrastructure.Migrations
                     b.HasOne("SchoolProject.Domain.Entities.Department", "Department")
                         .WithMany("DepartmentSubjects")
                         .HasForeignKey("DID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("SchoolProject.Domain.Entities.Subjects", "Subject")
                         .WithMany("DepartmetsSubjects")
                         .HasForeignKey("SubID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Department");
@@ -244,7 +244,8 @@ namespace SchoolProject.Infrastructure.Migrations
                 {
                     b.HasOne("SchoolProject.Domain.Entities.Department", "department")
                         .WithMany("Instructors")
-                        .HasForeignKey("DID");
+                        .HasForeignKey("DID")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("SchoolProject.Domain.Entities.Instructor", "Supervisor")
                         .WithMany("Instructors")

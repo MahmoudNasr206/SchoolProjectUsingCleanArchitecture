@@ -11,5 +11,7 @@
         public const string NotEmpty = "NotEmpty";
         public const string NotNull = "NotNull";
         public const string IsExist = "IsExist";
+        public const string HasRelatedData = "HasRelatedData";
+
     }
 }

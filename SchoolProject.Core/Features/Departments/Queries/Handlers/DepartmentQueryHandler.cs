@@ -13,7 +13,9 @@ using System.Linq.Expressions;
 namespace SchoolProject.Core.Features.Departments.Queries.Handlers
 {
     public class DepartmentQueryHandler : ResponseHandler,
-                                          IRequestHandler<GetDepartmentByIDQuery, Response<GetDepartmentByIDResponse>>
+                                          IRequestHandler<GetDepartmentByIDQuery, Response<GetDepartmentByIDResponse>>,
+                                          IRequestHandler<GetDepartmentListQuery, Response<List<GetDepartmentListResponse>>>,
+                                          IRequestHandler<GetDepartmentPaginatedListQuery, PaginatedResult<GetDepartmentPaginatedListResponse>>
     {
         #region Fields
         private readonly IStringLocalizer<SharedResources> _Localizer;
@@ -38,7 +40,7 @@ namespace SchoolProject.Core.Features.Departments.Queries.Handlers
         #region Handle Functions
         public async Task<Response<GetDepartmentByIDResponse>> Handle(GetDepartmentByIDQuery request, CancellationToken cancellationToken)
         {
-            var response = await _departmentService.GetDepartmentById(request.Id);
+            var response = await _departmentService.GetDepartmentByIdWithInclude(request.Id);
             if (response == null) return NotFound<GetDepartmentByIDResponse>(_Localizer[SharedResourcesKeys.NotFound]);
             var mapper = _mapper.Map<GetDepartmentByIDResponse>(response);
 
@@ -49,6 +51,24 @@ namespace SchoolProject.Core.Features.Departments.Queries.Handlers
             mapper.StudentList = PaginatedList;
             return Success(mapper);
         }
-        #endregion 
+
+        public async Task<Response<List<GetDepartmentListResponse>>> Handle(GetDepartmentListQuery request, CancellationToken cancellationToken)
+        {
+            var departmentList = await _departmentService.GetDepartmentListAsync();
+            var departmentListMapper = _mapper.Map<List<GetDepartmentListResponse>>(departmentList);
+            return Success(departmentListMapper);
+        }
+
+        public async Task<PaginatedResult<GetDepartmentPaginatedListResponse>> Handle(GetDepartmentPaginatedListQuery request, CancellationToken cancellationToken)
+        {
+            Expression<Func<Department, GetDepartmentPaginatedListResponse>> expression =
+                e => new GetDepartmentPaginatedListResponse(e.DID, e.Localize(e.DNameAr, e.DNameEn));
+            var FilterQuery = _departmentService.FilterDepartmentPaginatedQuerable(request.OrderBy, request.Search);
+            var PaginatedList = await FilterQuery.Select(expression).ToPaginatedListAsync(request.PageNumber, request.PageSize);
+            return PaginatedList;
+        }
+
+
+        #endregion
     }
 }

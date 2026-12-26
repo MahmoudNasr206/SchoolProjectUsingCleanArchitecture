@@ -15,6 +15,12 @@ namespace SchoolProject.Infrastructure.Configurations
                   .HasForeignKey(x => x.DID)
                   .OnDelete(DeleteBehavior.Restrict);
 
+
+            builder.HasMany(x => x.Instructors)
+                .WithOne(x => x.department)
+                .HasForeignKey(x => x.DID)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasOne(x => x.Instructor)
             .WithOne(x => x.departmentManager)
             .HasForeignKey<Department>(x => x.InsManager)

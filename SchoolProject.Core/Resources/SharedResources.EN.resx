@@ -144,4 +144,7 @@
   <data name="IsExist" xml:space="preserve">
     <value>Name Is Exist</value>
   </data>
+  <data name="HasRelatedData" xml:space="preserve">
+    <value>Cannot delete this department because it has related data.</value>
+  </data>
 </root>
