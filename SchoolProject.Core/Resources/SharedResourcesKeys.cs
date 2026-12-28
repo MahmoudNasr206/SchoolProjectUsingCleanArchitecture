@@ -12,6 +12,7 @@
         public const string NotNull = "NotNull";
         public const string IsExist = "IsExist";
         public const string HasRelatedData = "HasRelatedData";
+        public const string DepartmentIdIsNotExist = "DepartmentIdIsNotExist";
 
     }
 }

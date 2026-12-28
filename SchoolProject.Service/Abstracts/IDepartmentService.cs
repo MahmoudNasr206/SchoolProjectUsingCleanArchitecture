@@ -11,6 +11,7 @@ namespace SchoolProject.Service.Abstracts
         public IQueryable<Department> FilterDepartmentPaginatedQuerable(DepartmentOrderingEnum orderingEnum, string search);
         public Task<bool> IsNameArExist(string name);
         public Task<bool> IsNameEnExist(string name);
+        public Task<bool> IsDepartmentIdExist(int DepartmentId);
         public Task<string> AddAsync(Department department);
         public Task<string> EditAsync(Department department);
         public Task<bool> IsNameArExistExcludeSelf(string name, int id);

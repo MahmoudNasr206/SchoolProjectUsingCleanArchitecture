@@ -136,6 +136,11 @@ namespace SchoolProject.Service.Implementations
             return DeleteDepartmentEnum.Success;
         }
 
+        public async Task<bool> IsDepartmentIdExist(int DepartmentId)
+        {
+            return await _departmentRepository.GetTableNoTracking().AnyAsync(x => x.DID.Equals(DepartmentId));
+        }
+
 
         #endregion
 

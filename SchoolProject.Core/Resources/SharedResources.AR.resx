@@ -147,4 +147,7 @@
   <data name="HasRelatedData" xml:space="preserve">
     <value>لا يمكن حذف هذا القسم لارتباطه ببيانات أخرى</value>
   </data>
+  <data name="DepartmentIdIsNotExist" xml:space="preserve">
+    <value>هذا القسم غير موجود</value>
+  </data>
 </root>
