@@ -18,19 +18,17 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-
 //Connection To SQL Server
 builder.Services.AddDbContext<ApplicationDBContext>(option =>
 {
     option.UseSqlServer(builder.Configuration.GetConnectionString("dbcontext"));
 });
 
-
-
 #region Dependency injections
 builder.Services.AddInfrastructureDependencies()
                  .AddServiceDependencies()
-                 .AddCoreDependencies();
+                 .AddCoreDependencies()
+                 .AddServiceRegistration();
 #endregion
 
 #region Localization
