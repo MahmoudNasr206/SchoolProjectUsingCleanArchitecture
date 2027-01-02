@@ -150,4 +150,16 @@
   <data name="DepartmentIdIsNotExist" xml:space="preserve">
     <value>هذا القسم غير موجود</value>
   </data>
+  <data name="PasswordNotEqualConfirmPassword" xml:space="preserve">
+    <value>كلمة المرور لا تطابق تأكيد كلمة المرور</value>
+  </data>
+  <data name="EmailIsExist" xml:space="preserve">
+    <value>الإيميل الذي ادخلته موجود بالفعل</value>
+  </data>
+  <data name="NameIsExist" xml:space="preserve">
+    <value>إسم المستخدم الي ادخلته موجود بالفعل</value>
+  </data>
+  <data name="FailedToAddUser" xml:space="preserve">
+    <value>حدث خطأ اثناء إضافه المستخدم</value>
+  </data>
 </root>

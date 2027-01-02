@@ -21,4 +21,10 @@
     <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="11.0.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\ApplicationUser\Queries\Models\" />
+    <Folder Include="Features\ApplicationUser\Queries\Handlers\" />
+    <Folder Include="Mapping\ApplicationUser\QueryMapping\" />
+  </ItemGroup>
+
 </Project>

@@ -1,0 +1,14 @@
+﻿using SchoolProject.Core.Features.ApplicationUser.Commands.Models;
+using SchoolProject.Domain.Entities.Identity;
+
+namespace SchoolProject.Core.Mapping.ApplicationUser
+
+{
+    public partial class ApplicationUserProfile
+    {
+        public void AddUserCommandMapping()
+        {
+            CreateMap<AddUserCommand, User>();
+        }
+    }
+}

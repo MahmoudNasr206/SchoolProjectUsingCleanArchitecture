@@ -15,8 +15,6 @@
             public const string Create = Prefix + "Create";
             public const string Edit = Prefix + "Edit";
             public const string Delete = Prefix + "{id}";
-
-
         }
         public static class DepartmentRouting
         {
@@ -27,9 +25,12 @@
             public const string Create = Prefix + "Create";
             public const string Edit = Prefix + "Edit";
             public const string Delete = Prefix + "{id}";
+        }
 
-
-
+        public static class ApplicationUserRouting
+        {
+            public const string Prefix = Rule + "ApplicationUser" + "/";
+            public const string Create = Prefix + "Create";
         }
 
     }

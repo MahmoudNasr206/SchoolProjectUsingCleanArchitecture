@@ -27,7 +27,7 @@ namespace SchoolProject.Infrastructure
                 // User settings.
                 option.User.AllowedUserNameCharacters =
                 "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
-                option.User.RequireUniqueEmail = false;
+                option.User.RequireUniqueEmail = true;
 
             }).AddEntityFrameworkStores<ApplicationDBContext>().AddDefaultTokenProviders();
             return services;

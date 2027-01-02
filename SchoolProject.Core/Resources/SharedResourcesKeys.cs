@@ -13,6 +13,10 @@
         public const string IsExist = "IsExist";
         public const string HasRelatedData = "HasRelatedData";
         public const string DepartmentIdIsNotExist = "DepartmentIdIsNotExist";
+        public const string PasswordNotEqualConfirmPassword = "PasswordNotEqualConfirmPassword";
+        public const string EmailIsExist = "EmailIsExist";
+        public const string NameIsExist = "NameIsExist";
+        public const string FailedToAddUser = "FailedToAddUser";
 
     }
 }
